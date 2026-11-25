@@ -234,6 +234,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "employees.tasks.enqueue_due_employee_offboardings",
         "schedule": crontab(hour=8, minute=0),
     },
+    "send-daily-employee-offboarding-report": {
+        "task": "employees.tasks.send_daily_employee_offboarding_report",
+        "schedule": crontab(hour=8, minute=0),
+    },
 }
 
 

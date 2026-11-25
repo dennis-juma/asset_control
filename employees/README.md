@@ -1,8 +1,8 @@
 # Scheduled employee offboarding
 
-Celery Beat schedules the offboarding scan daily at 08:00 in `TIME_ZONE` (the default is `Africa/Dar_es_Salaam`, EAT). The scan queues active employees whose `last_working_date` is today or earlier, so a temporary scheduler outage does not skip an exit. Each employee task locks and rechecks the employee row to prevent duplicate notices when tasks overlap.
+Celery Beat schedules the offboarding scan and the Excel offboarding report daily at 08:00 in `TIME_ZONE` (the default is `Africa/Dar_es_Salaam`, EAT). The scan queues active employees whose `last_working_date` is today or earlier, so a temporary scheduler outage does not skip an exit. The report includes all employees whose `last_working_date` is today and is emailed to `tz-it@sunking.com` and `brenda.nkya@sunking.com`. Each employee task locks and rechecks the employee row to prevent duplicate notices when tasks overlap.
 
-The task sends the existing asset return email (including currently assigned assets), deactivates the employee and linked AMS account, and writes an `Employee` audit entry. Email failures roll back the database changes and are retried with backoff. The broker is Redis, configured with `CELERY_BROKER_URL`; no application database migration is needed.
+The task sends the existing asset return email (including currently assigned assets), deactivates the employee and linked AMS account, and writes an `Employee` audit entry. The daily Excel report follows the Employee E-mail ID deletion format; Drive transfer details are marked `Not provided` and approval is marked `Pending` because these values are not captured in employee records. Email failures roll back the database changes and are retried with backoff. The broker is Redis, configured with `CELERY_BROKER_URL`; no application database migration is needed.
 
 ## Local Windows setup
 
