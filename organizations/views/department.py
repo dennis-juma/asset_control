@@ -61,7 +61,6 @@ class DepartmentCreateView(PermissionRequiredMixin, View):
 
         dto = DepartmentCreateDTO(
             country=request.POST.get("country"),
-            site=request.POST.get("site"),
             parent=request.POST.get("parent") or None,
             name=request.POST.get("name"),
             cost_center=request.POST.get("cost_center", ""),

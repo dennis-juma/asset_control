@@ -1,4 +1,5 @@
 from django.db.models import QuerySet
+from django.core.paginator import Paginator
 
 from assets.models import Asset
 from assets.models.asset_assignment import AssetAssignment
@@ -61,7 +62,10 @@ class AssetTransferRepository:
                 )
             )
 
-        return queryset
+        return Paginator(
+            queryset,
+            per_page,
+        ).get_page(page)
 
     # =====================================================
     # Get
